@@ -1,0 +1,7 @@
+[
+   {
+      "directory" : "C:/Users/klhar/workspace_ccstheia/MSP430_TI_Science_Learning/Debug",
+      "command"   : "clang++ -I\"D:/ti/ccs2101/ccs/ccs_base/msp430/include\" -I\"C:/Users/klhar/workspace_ccstheia/MSP430_TI_Science_Learning\" -I\"D:/ti/ccs2101/ccs/tools/compiler/ti-cgt-msp430_21.6.3.LTS/include\" -D__MSP430G2553__ -xc",
+      "file"      : "C:/Users/klhar/workspace_ccstheia/MSP430_TI_Science_Learning/main.c"
+   }
+]
