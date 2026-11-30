@@ -11,12 +11,34 @@
             }
         },
         {
-            "name": "Sample",
+            "name": "TIVA_UART_SEND_RECIEVE",
             "type": "ccs-debug",
             "request": "launch",
             "projectInfo": {
-                "name": "Sample",
-                "resourceId": "/Sample"
+                "name": "TIVA_UART_SEND_RECIEVE",
+                "resourceId": "/TIVA_UART_SEND_RECIEVE"
+            },
+            "connections": [
+                {
+                    "name": "Stellaris In-Circuit Debug Interface",
+                    "cores": [
+                        {
+                            "name": "CORTEX_M4_0",
+                            "debuggerSettings": {
+                                "data": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\" ?>\n<PropertyValues/>\n"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "TIVA_LED_BLINK",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "TIVA_LED_BLINK",
+                "resourceId": "/TIVA_LED_BLINK"
             },
             "connections": [
                 {
