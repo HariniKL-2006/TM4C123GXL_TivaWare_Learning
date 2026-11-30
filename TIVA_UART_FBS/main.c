@@ -1,58 +1,86 @@
 #include <stdint.h>
 #include "tm4c123gh6pm.h"
 
-void GPIO_Init(void)
+void UART_Init(void)
 {
-    // Enable Port F clock
-    SYSCTL_RCGCGPIO_R |= 0x20;
+    SYSCTL_RCGCUART_R |= 0x01;
+    SYSCTL_RCGCGPIO_R |= 0x01;
 
-    // Wait until Port F is ready
-    while (!(SYSCTL_PRGPIO_R & 0x20));
+    while (!(SYSCTL_PRGPIO_R & 0x01));
+    while (!(SYSCTL_PRUART_R & 0x01));
 
-    // Configure PF1 as output
-    GPIO_PORTF_DIR_R |= 0x02;
-    GPIO_PORTF_DEN_R |= 0x02;
+    UART0_CTL_R = 0;
+
+    UART0_IBRD_R = 104;
+    UART0_FBRD_R = 11;
+
+    UART0_LCRH_R = 0x60;
+    UART0_CC_R = 0x00;
+
+    GPIO_PORTA_AFSEL_R |= 0x03;
+    GPIO_PORTA_PCTL_R &= ~0xFF;
+    GPIO_PORTA_PCTL_R |= 0x11;
+    GPIO_PORTA_DEN_R |= 0x03;
+    GPIO_PORTA_AMSEL_R &= ~0x03;
+
+    UART0_CTL_R = 0x301;
 }
 
-void SysTick_Init(void)
+void UART_SendChar(char data)
 {
-    // Disable SysTick
-    NVIC_ST_CTRL_R = 0;
-
-    // Reload value for 1 ms at 16 MHz
-    NVIC_ST_RELOAD_R = 16000 - 1;
-
-    // Clear current counter
-    NVIC_ST_CURRENT_R = 0;
-
-    // Enable SysTick with system clock
-    NVIC_ST_CTRL_R = 0x05;
+    while (UART0_FR_R & 0x20);
+    UART0_DR_R = data;
 }
 
-void Delay_ms(uint32_t ms)
+void UART_SendString(const char *str)
 {
-    uint32_t i;
-
-    for (i = 0; i < ms; i++)
+    while (*str)
     {
-        NVIC_ST_CURRENT_R = 0;
-
-        // Wait until COUNTFLAG becomes 1
-        while (!(NVIC_ST_CTRL_R & 0x10000));
+        UART_SendChar(*str);
+        str++;
     }
+}
+
+char UART_ReceiveChar(void)
+{
+    while (UART0_FR_R & 0x10);
+
+    return (char)(UART0_DR_R & 0xFF);
 }
 
 int main(void)
 {
-    GPIO_Init();
-    SysTick_Init();
+    char command;
+
+    UART_Init();
+
+    UART_SendString("System Ready\r\n");
 
     while (1)
     {
-        GPIO_PORTF_DATA_R |= 0x02;   // LED ON
-        Delay_ms(1000);
+        command = UART_ReceiveChar();
 
-        GPIO_PORTF_DATA_R &= ~0x02;  // LED OFF
-        Delay_ms(1000);
+        switch (command)
+        {
+            case 'F':
+                UART_SendString("Forward\r\n");
+                break;
+
+            case 'B':
+                UART_SendString("Backward\r\n");
+                break;
+
+            case 'S':
+                UART_SendString("Stop\r\n");
+                break;
+
+            case '\r':
+            case '\n':
+                break;
+
+            default:
+                UART_SendString("Invalid Command\r\n");
+                break;
+        }
     }
 }
