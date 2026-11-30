@@ -1,0 +1,7 @@
+[
+   {
+      "directory" : "C:/Users/klhar/workspace_ccstheia/TIVA_UART_FBS/Debug",
+      "command"   : "clang++ -I\"C:/Users/klhar/workspace_ccstheia/TIVA_UART_FBS\" -I\"D:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include\" -I\"C:/TI/TivaWare_C_Series-1.1/inc\" -DPART_TM4C123GH6PM -isystem\"D:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"D:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"D:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"D:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/Users/klhar/workspace_ccstheia/TIVA_UART_FBS/main.c"
+   }
+]
